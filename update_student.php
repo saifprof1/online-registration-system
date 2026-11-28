@@ -569,6 +569,22 @@ elseif ($_SERVER["REQUEST_METHOD"] == "GET") {
 
 <body>
 
+    <?php if (!empty($success_message)): ?>
+        <p style="color: green; font-weight: bold;">
+            <?php echo htmlspecialchars($success_message); ?>
+        </p>
+    <?php endif; ?>
+
+    <?php if (!empty($error_message)): ?>
+        <p style="color: red; font-weight: bold;">
+            <?php echo htmlspecialchars($error_message); ?>
+        </p>
+    <?php endif; ?>
+
+    <p>
+        <a href="view_students.php">← Back to Student List</a>
+    </p>
+
     <?php if ($student !== null): ?>
 
     <hr>
@@ -894,10 +910,15 @@ while ($club = $club_result->fetch_assoc()) {
 <br><br>
 
         <button type="submit" name="update_student">
-            Update Student
-        </button>
+    Update Student
+</button>
 
-    </form>
+<a href="view_students.php"
+   style="margin-left: 10px;">
+    Back to Student List
+</a>
+
+</form>
 
 <?php endif; ?>
 

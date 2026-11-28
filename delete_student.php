@@ -326,6 +326,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <?php endif; ?>
 
+    <p>
+    <a href="view_students.php">
+        ← Back to Student List
+    </a>
+</p>
+
 
     <?php if ($student !== null): ?>
 
